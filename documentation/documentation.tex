@@ -1,0 +1,696 @@
+% ŠABLONA PRO PSANÍ ZÁVĚREČNÉ STUDIJNÍ PRÁCE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Autor: Jakub Dokulil (kubadokulil99@gmail.com)
+% Tato šablona byla vytvořena tak, aby pomocí ní mohli v systému LaTeX soutěžící sázet své práce
+% a zároveň odpovídala požadavkům na formátování vyplývajícím z wordové šablony umístěné na webu
+% soc.cz.
+%
+\documentclass[12pt, a4paper,
+% oneside,      %% -- odkomentujte, pokud chcete svou práci mít pouze jednostrannou, mezera pro
+% hřbet pak automaticky bude pouze na levé straně
+twoside,        %% -- pro oboustranné práce, mezera pro hřbet následně střídá strany.
+openright
+]{report}
+
+
+% --- odstraneni zbytkoveho textu "superiorSup" a pod. ---
+\AtBeginDocument{%
+	% pojistka proti nechtenemu textu nactenemu z aux/toc
+	\immediate\write16{(cleaning stray figureversions output...)}%
+	\clearpage
+	\thispagestyle{empty}
+	% uplne vyprazdneni vseho, co by se objevilo mimo hlavni text
+	\let\superiorSup\relax
+	\let\textOsF\relax
+	\let\textTOsF\relax
+	\let\liningLF\relax
+	\let\liningTLF\relax
+	\let\tabularTab\relax
+	\let\proportionalProp\relax
+	\let\tabularmath\relax
+	\let\proportionalmath\relax
+	\let\fontspechyperref\relax
+	% zajisteni, ze se nic nezobrazi pred titulni stranou
+	\null
+	\newpage
+}
+%% Nutné balíčky a nastavení
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Proměnné
+\newcommand\obor{INFORMAČNÍ TECHNOLOGIE} %% -- napiš číslo a název tvého oboru
+\newcommand\kodOboru{18-20-M/01} %% -- napiš číslo a název tvého oboru
+\newcommand\zamereni{se zaměřením na počítačové sítě a programování}
+%% -- napiš číslo a název tvého oboru
+\newcommand\skola{Střední škola průmyslová a umělecká, Opava} %% vyplň název školy
+\newcommand\trida{IT4} %% vyplň jméno svého konzultanta
+\newcommand\jmenoAutora{Josef Aron}  %% vyplň své jméno
+\newcommand\skolniRok{2026/27} %% vyplň rok
+\newcommand\datumOdevzdani{1. 1. 2027} %% vyplň rok
+\newcommand\nazevPrace{Návrh a konstrukce volantu se zpětnou vazbou} %% vyplň název své práce
+
+\title{\nazevPrace} %% -- Název tvé práce
+\author{\jmenoAutora} %% -- tvé jméno
+\date{\datumOdevzdani} %% -- rok, kdy píšeš SOČku
+
+\usepackage[
+	top=2.5cm, bottom=2.5cm, left=3.5cm, right=1.5cm
+]{geometry} %% nastaví okraje a vnitřní i vnější okraj
+
+\usepackage[czech]{babel} %% balík babel pro sazbu v češtině
+\usepackage[utf8]{inputenc} %% balíky pro kódování textu
+\usepackage[T1]{fontenc}
+\usepackage{cmap} %% balíček zajišťující, že vytvořené PDF bude prohledávatelné a kopírovatelné
+
+\usepackage{graphicx} %% balík pro vkládání obrázků
+
+\usepackage{subcaption} %% balíček pro vkládání podobrázků
+
+\usepackage{hyperref} %% balíček, který v PDF vytváří odkazy
+
+\linespread{1.25} %% řádkování
+\setlength{\parskip}{0.5em} %% odsazení mezi odstavci
+
+
+\usepackage[pagestyles]{titlesec} %% balíček pro úpravu stylu kapitol a sekcí
+\titleformat{\chapter}[block]
+	{\scshape\bfseries\LARGE}
+	{\thechapter}{10pt}{\vspace{0pt}}
+	[\vspace{-22pt}]
+\titleformat{\section}[block]{\scshape\bfseries\Large}{\thesection}{10pt}{\vspace{0pt}}
+\titleformat{\subsection}[block]{\bfseries\large}{\thesubsection}{10pt}{\vspace{0pt}}
+
+
+\usepackage{tocloft} % Balíček umožní přizpůsobit vzhled tabulky obsahu
+\setlength{\cftbeforechapskip}{0pt}  % Menší rozestup pro kapitoly
+\setlength{\cftbeforesecskip}{0pt}   % Menší rozestup pro sekce
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0.025pt}
+
+\usepackage{booktabs}
+
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-}
+
+%% Balíčky co se můžou hodit :) 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{pdfpages} %% Balíček umožňující vkládat stránky z PDF souborů, 
+
+\usepackage{upgreek} %% Balíček pro sazbu stojatých řeckých písmen a jednotek.
+%% Například stojaté mí: \upmu, stojaté pí: \uppi.
+
+\usepackage{amsmath}    %% Balíčky amsmath a amsfonts 
+\usepackage{amsfonts}   %% pro sazbu matematických symbolů
+\usepackage{esint}     %% pro sazbu různých integrálů (např \oiint)
+\usepackage{mathrsfs}
+\usepackage{helvet} % Helvet font
+\usepackage{mathptmx} % Times New Roman
+\makeatletter
+\@namedef{ver@figureversions.sty}{9999/99/99}
+\newcommand{\DeclareFigureVersion}[2]{}
+\newcommand{\figureversion}[1]{}
+\makeatother
+
+
+\makeatletter
+\providecommand{\superiorSup}{}
+\providecommand{\textOsF}{}
+\providecommand{\textTOsF}{}
+\providecommand{\liningLF}{}
+\providecommand{\liningTLF}{}
+\providecommand{\tabularTab}{}
+\providecommand{\proportionalProp}{}
+\makeatother
+\makeatletter
+\providecommand{\superiorSup}{}
+\providecommand{\textOsF}{}
+\providecommand{\textTOsF}{}
+\providecommand{\liningLF}{}
+\providecommand{\liningTLF}{}
+\providecommand{\tabularTab}{}
+\providecommand{\proportionalProp}{}
+\providecommand{\tabularmath}{}
+\providecommand{\proportionalmath}{}
+\makeatother
+
+%% makra pro sazbu matematiky
+\newcommand{\dif}{\mathrm{d}} %% makro pro sazbu diferenciálu, místo toho
+%% abych musel psát '\mathrm{d}' mi stačí napsat '\dif' což je mnohem 
+%% kratší a mohu si tak usnadnit práci
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\renewcommand{\lstlistingname}{Kód}% Listing -> Algorithm
+\renewcommand{\lstlistlistingname}{Seznam programových kódů}% List of Listings -> List of Algorithms
+
+%% Definice 
+\lstdefinelanguage{JavaScript}{
+	morekeywords=[1]{break, continue, delete, else, for, function, if, in,
+		new, return, this, typeof, var, void, while, with},
+	% Literals, primitive types, and reference types.
+	morekeywords=[2]{false, null, true, boolean, number, undefined,
+		Array, Boolean, Date, Math, Number, String, Object},
+	% Built-ins.
+	morekeywords=[3]{eval, parseInt, parseFloat, escape, unescape},
+	sensitive,
+	morecomment=[s]{/*}{*/},
+	morecomment=[l]//,
+	morecomment=[s]{/**}{*/}, % JavaDoc style comments
+	morestring=[b]',
+	morestring=[b]"
+}[keywords, comments, strings]
+
+
+\lstdefinelanguage[ECMAScript2015]{JavaScript}[]{JavaScript}{
+	morekeywords=[1]{await, async, case, catch, class, const, default, do,
+		enum, export, extends, finally, from, implements, import, instanceof,
+		let, static, super, switch, throw, try},
+	morestring=[b]` % Interpolation strings.
+}
+
+\lstalias[]{ES6}[ECMAScript2015]{JavaScript}
+
+% Nastavení barev
+% Requires package: color.
+\definecolor{mediumgray}{rgb}{0.3, 0.4, 0.4}
+\definecolor{mediumblue}{rgb}{0.0, 0.0, 0.8}
+\definecolor{forestgreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{darkviolet}{rgb}{0.58, 0.0, 0.83}
+\definecolor{royalblue}{rgb}{0.25, 0.41, 0.88}
+\definecolor{crimson}{rgb}{0.86, 0.8, 0.24}
+
+% Nastavení pro Python
+\lstdefinestyle{Python}{
+	language=Python,
+	backgroundcolor=\color{white},
+	basicstyle=\ttfamily,
+	breakatwhitespace=false,
+	breaklines=false,
+	captionpos=b,
+	columns=fullflexible,
+	commentstyle=\color{mediumgray}\upshape,
+	emph={},
+	emphstyle=\color{crimson},
+	extendedchars=true,  % requires inputenc
+	fontadjust=true,
+	frame=single,
+	identifierstyle=\color{black},
+	keepspaces=true,
+	keywordstyle=\color{mediumblue},
+	keywordstyle={[2]\color{darkviolet}},
+	keywordstyle={[3]\color{royalblue}},
+	literate=%
+	{á}{{\'a}}1 {č}{{\v{c}}}1 {ď}{{\v{d}}}1 {é}{{\'e}}1 {ě}{{\v{e}}}1
+	{í}{{\'i}}1 {ň}{{\v{n}}}1 {ó}{{\'o}}1 {ř}{{\v{r}}}1 {š}{{\v{s}}}1
+	{ť}{{\v{t}}}1 {ú}{{\'u}}1 {ů}{{\r{u}}}1 {ý}{{\'y}}1 {ž}{{\v{z}}}1,		
+	numbers=left,
+	numbersep=5pt,
+	numberstyle=\tiny\color{black},
+	rulecolor=\color{black},
+	showlines=true,
+	showspaces=false,
+	showstringspaces=false,
+	showtabs=false,
+	stringstyle=\color{forestgreen},
+	tabsize=2,
+	title=\lstname,
+	upquote=true  % requires textcomp	
+}
+
+
+\lstdefinestyle{JSES6Base}{
+	backgroundcolor=\color{white},
+	basicstyle=\ttfamily,
+	breakatwhitespace=false,
+	breaklines=false,
+	captionpos=b,
+	columns=fullflexible,
+	commentstyle=\color{mediumgray}\upshape,
+	emph={},
+	emphstyle=\color{crimson},
+	extendedchars=true,  % requires inputenc
+	fontadjust=true,
+	frame=single,
+	identifierstyle=\color{black},
+	keepspaces=true,
+	keywordstyle=\color{mediumblue},
+	keywordstyle={[2]\color{darkviolet}},
+	keywordstyle={[3]\color{royalblue}},
+ literate=%
+{á}{{\'a}}1 {č}{{\v{c}}}1 {ď}{{\v{d}}}1 {é}{{\'e}}1 {ě}{{\v{e}}}1
+{í}{{\'i}}1 {ň}{{\v{n}}}1 {ó}{{\'o}}1 {ř}{{\v{r}}}1 {š}{{\v{s}}}1
+{ť}{{\v{t}}}1 {ú}{{\'u}}1 {ů}{{\r{u}}}1 {ý}{{\'y}}1 {ž}{{\v{z}}}1,		
+	numbers=left,
+	numbersep=5pt,
+	numberstyle=\tiny\color{black},
+	rulecolor=\color{black},
+	showlines=true,
+	showspaces=false,
+	showstringspaces=false,
+	showtabs=false,
+	stringstyle=\color{forestgreen},
+	tabsize=2,
+	title=\lstname,
+	upquote=true  % requires textcomp
+}
+
+\lstdefinestyle{JavaScript}{
+	language=JavaScript,
+	style=JSES6Base,
+}
+\lstdefinestyle{ES6}{
+	language=ES6,
+	style=JSES6Base
+}
+
+\setlength{\headheight}{15pt}
+
+%% Bordel pro práci - můžeš smáznout :) 
+%%%%%%%%%%%%%%%%%%%
+
+\usepackage{lipsum} %% Balíček pro generování ukázkového textu při kontrole sazby.
+
+\AtBeginDocument{\clearpage\pagestyle{empty}}
+
+%% Začátek dokumentu
+%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+	
+	\pagestyle{empty}
+	\pagenumbering{Roman}
+	
+	\cleardoublepage
+
+%% Titulní stránka s informacemi
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	{\fontfamily{phv}\selectfont
+		%% Hlavička práce a její název (viz proměnná \nazev prace)
+		%% \sffamily %%% bezpatkové písmo - sans serif
+		{\bfseries %%% písmo na stránce je tučně
+			\begin{center}
+				\vspace{0.025 \textheight}
+				\LARGE{ZÁVĚREČNÁ STUDIJNÍ PRÁCE}\\
+				\large{dokumentace}\\
+				\vspace{0.075 \textheight}
+				\LARGE {\nazevPrace}\\
+			\end{center}  
+		}%%%
+		
+		\begin{figure}[h]
+			\centering
+			\includegraphics[width=0.8\linewidth]{../stl/media/IMG_20250322_231731697.jpg}
+		\end{figure}
+		
+		\vspace{0.02 \textheight}
+		\begin{table}[h!]
+			\begin{tabular}{ll}
+				\textbf{Autor:} & \jmenoAutora\\ 
+				\textbf{Obor:} & \kodOboru { } \obor\\
+				\textbf{} & \zamereni\\
+				\textbf{Třída:} & \trida\\
+				\textbf{Školní rok:} & \skolniRok\\
+			\end{tabular}
+			
+		\end{table}		
+	}
+	
+\cleardoublepage %% Zalomení dvojstránky
+	
+%% Stránka obsahující poděkování a prohlášení
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Poděkování - nepovinné
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	\noindent{\large{\bfseries{Poděkování}\\}}
+	\noindent Prostor k poděkování (například vedoucímu práce).
+	
+	\vspace*{0.7\textheight} %% Vertikální mezeru je možné upravit
+
+%% Prohlášení - povinné
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\noindent{\large{\bfseries{Prohlášení}\\}}
+	\noindent{Prohlašuji, že jsem závěrečnou práci vypracoval samostatně a uvedl veškeré použité 
+		informační zdroje.\\}
+	\noindent{Souhlasím, aby tato studijní práce byla použita k výukovým a prezentačním
+		účelům na Střední průmyslové a umělecké škole v Opavě, Praskova 399/8.}
+	\vfill
+	\noindent{V Opavě \datumOdevzdani\\}
+	\noindent
+	\begin{minipage}{\linewidth}
+		\hspace{9.5cm} 
+		\begin{tabular}{@{}p{6cm}@{}}
+			\dotfill \\
+			Podpis autora
+		\end{tabular}
+	\end{minipage}
+	
+	\cleardoublepage %% Zalomení dvojstránky
+
+%% Stránka obsahující abstrakt (anotaci)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+
+%% Abstrakt v češtině
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\noindent{\Large{\bfseries{Abstrakt}\\}}
+	\noindent Sem napíšeš svůj abstrakt.\\
+	Slouží jako pomoc čtenáři rychle se zorientovat v dané práci.\\
+	“Redukovaný text, který charakterizuje obsah dokumentu bez rozlišování autorství abstraktu, bez
+	doplňkových informací, bez vlastní interpretace a hodnocení dokumentu (tj. nikoliv "v práci
+	velmi dobře hodnotím podle mne zajímavý systém...", ale "práce hodnotí systém..."). Základními
+	vlastnostmi anotace jsou výstižnost, přehlednost, jasnost, stručnost, přesnost, objektivnost a
+	čtivost. Anotace je formulována v přirozeném jazyce – obvykle ve větách. Anotace může používat
+	textových formulací z referovaného dokumentu, ale jako celek je formulován nově.“\\
+	Délka cca 100 – 250 slov
+	
+	\vspace{18pt}
+	
+	\noindent{\large{\bfseries{Klíčová slova}}}
+	
+	\noindent Šablona, \LaTeX, závěrečná práce, dokumentace, \dots 
+	
+	\vspace{18pt}
+
+%% Abstrakt v angličtině
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+	\noindent{\Large{\bfseries{Abstract}}}
+	
+	\noindent Write your abstract here! \lipsum[1] %% přepiš!!
+	
+	\vspace{18pt}
+	
+	\noindent{\large{\bfseries{Keywords}}}
+	
+	\noindent Template, \LaTeX, High school proffessional activity, \dots 
+	
+	\clearpage %% Zalomení stránky
+
+%% Stránka s generovaným obsahem
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+	
+	\tableofcontents %% Vygeneruje tabulku s obsahem
+
+	\pagenumbering{arabic} %% Nastavení způsobu číslování stránek (alternativy roman | Roman)
+	\setcounter{page}{1} %% Nastavení počitadla stránek
+
+%% Stránka s úvodem - povinná část
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%		
+	\chapter*{Úvod}
+%Tento příkaz vytvoří novou kapitolu s názvem "Úvod" ve vašem dokumentu.
+% Hvězdička * u příkazu \chapter* znamená, že tato kapitola nebude mít číslo. Ve výsledném
+% dokumentu se tedy objeví jako "Úvod" bez předcházejícího čísla kapitoly, které se obvykle
+% zobrazuje u číslovaných kapitol.
+% Tento příkaz také znamená, že kapitola se automaticky neobjeví v obsahu, protože LaTeX
+% standardně zahrnuje do obsahu pouze číslované kapitoly.
+	\addcontentsline{toc}{chapter}{Úvod}
+%Tento příkaz ručně přidává záznam do obsahu.
+%První parametr toc označuje, že přidáváme záznam do Table of Contents (obsahu).
+% Druhý parametr chapter specifikuje úroveň záznamu. V tomto případě říkáme, že přidávaný záznam
+% má být považován za kapitolu.
+% Třetí parametr Úvod je text, který se objeví v obsahu. V tomto případě bude v obsahu zobrazen
+% název "Úvod".
+Závěrečné studijní práce a jejich veřejné obhajoby jsou důležitou součástí vyvrcholení
+studia oboru informační technologie na
+\textit{Střední škole průmyslové a umělecké v Opavě}. Hlavním cílem je samostatně
+vypracovat komplexní, nejčastěji prakticky zaměřený projekt na vybrané téma
+z~oblasti ICT a napsat k tomuto projektu také příslušnou odbornou dokumentaci
+podle obecně platných pravidel. Nejúspěšnější studentské projekty bývají vybrány,
+aby školu reprezentovaly v soutěžních přehlídkách
+\emph{Středoškolské odborné činnosti} (dále SOČ), kde je pečlivá a přesná dokumentace
+rovněž vyžadována.
+
+Tento dokument vznikl se záměrem co nejvíce studentům usnadnit formální úpravu dokumentace k
+jejich odborné práci a poskytnout jim i dobré vodítko při strukturování samotného obsahu.
+Vzhledem k tomu, že příprava na vysokoškolské studium často vyžaduje znalost {\LaTeX}u,
+představujeme šablonu vytvořenou v této technologii, jejímž autorem je z velké části Jakub
+Dokulil a která byla původně určená pro soutěžící SOČ.
+
+První kapitola této práce obsahuje základní informace o~{\LaTeX}u; stručně se zmiňuje o jeho
+vývoji, ale hlavně se soustředí na základní principy, které je nezbytné znát při sestavování
+rozsáhlejších  textových dokumentů. Součástí této kapitoly je i výběr některých programových
+prostředků, které mohou výrazněji urychlit a usnadnit psaní zdrojového kódu {\LaTeX}u. V
+kapitole nazvané "Jak psát odbornou dokumentaci" jsou zdůrazněna nejdůležitější pravidla, jež by
+měla být dodržena při psaní (nejen) odborného textu, a to jak zásady týkající se obsahu, tak i
+formální stránky - pravopisné, typografické apod. Závěrečná kapitola se soustředí na praktické
+ukázky správného použití různých typů obsahu v odborné práci.
+
+%Tipy k psaní úvodu
+%Je povinný, nadpis neměňte, rozsah - max. 1 strana. 
+%Tato část práce obsahuje: 
+%* náhled do řešené problematiky, zdůvodnění volby problematiky, 
+%* předem definované cíle práce, 
+%* motivaci pro další čtení textu včetně stručného uvedení obsahu následujících kapitol 
+
+
+\chapter{Teoretický úvod a analýza}
+
+\section{Herní volanty a zpětná vazba}
+Herní volant je ovladač, který převádí natočení věnce a pohyb pedálů na vstupy pro závodní
+hru nebo simulátor. Základní volant předává do hry pouze povely hráče. Systém se zpětnou
+vazbou (Force Feedback, dále FFB) přidává opačný směr komunikace: hra vypočítá působící
+síly a zařízení je pomocí motoru převádí na odpor nebo pohyb volantu. Jedním z příkladů
+starších komerčních volantů s touto funkcí je Microsoft SideWinder Force Feedback Wheel,
+recenzovaný již na konci 90. let~\cite{sidewinderFFB}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.56\textwidth]
+        {../images/Microsoft SideWinder Force Feedback Wheel.jpg}
+    \caption{Microsoft SideWinder Force Feedback Wheel s pedály.
+        Zdroj: Cash Generator~\cite{sidewinderProduct}.}
+    \label{fig:sidewinder-ffb}
+\end{figure}
+
+U současných volantů se síla motoru přenáší na osu různými způsoby. Základní konstrukční
+varianty jsou ozubený převod, řemenový převod a přímý pohon Direct Drive. U prvních dvou
+se síla přenáší přes ozubená kola, respektive řemenice a řemen; u systému Direct Drive je
+věnec připojen přímo k motoru, bez převodových prvků mezi motorem a osou
+~\cite{mozaDirectDrive}. Pro plnohodnotné FFB je důležité, aby řídicí elektronika zpracovala
+povely hry a podle nich řídila moment motoru~\cite{mozaDirectDrive}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]
+        {../images/rozdil mezi typy pohonu volantu.jpeg}
+    \caption{Porovnání přímého, řemenového a ozubeného pohonu volantu.
+        Ilustrace vytvořená pomocí Google Gemini~\cite{geminiImage}.}
+    \label{fig:typy-pohonu}
+\end{figure}
+
+\section{Volba řešení projektu}
+Pro snímání natočení byl zvolen rotační enkodér s rozlišením 600 PPR, protože umožňuje
+zaznamenávat otáčení volantu bez mechanického omezení počtu otáček. Pro zpětnou vazbu byl zvolen
+stejnosměrný motor 755 s přenosem síly pomocí řemenic a řemenu. Ozubená kola vytištěná na 3D
+tiskárně nebyla zvolena kvůli obavám z křehkosti plastu a vyšší hlučnosti. Přímý pohon Direct
+Drive byl pro projekt příliš nákladný a náročný.
+
+Jako hlavní mikrokontrolér bylo zvoleno Arduino Leonardo. Rozhodnutí vycházelo z požadavku na
+podporu USB HID a z většího počtu pinů a výkonu oproti zvažovanému Arduino Micro. Leonardo má
+vestavěnou podporu USB v čipu ATmega32U4~\cite{arduinoLeonardo}; knihovna Arduino Joystick Library
+umožňuje této desce vystupovat vůči počítači jako herní ovladač HID~\cite{joystickLibrary}.
+
+\chapter{Hardware}
+
+\section{Mechanická konstrukce}
+Věnec volantu je vyroben z PVC trubky. Základna je zhotovena ze dřeva a osu tvoří ocelová
+trubka. Na 3D tiskárně byly vyrobeny součásti potřebné k uchycení elektroniky a mechanických
+částí, například remenice umistena na ose volantu.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../stl/media/IMG_20250322_231731697.jpg}
+    \caption{Osa volantu, motor a řemenový převod při sestavování základny.}
+    \label{fig:mechanika-volantu}
+\end{figure}
+
+\section{Snímání natočení a pedály}
+Natočení volantu snímá rotační enkodér s rozlišením 600 PPR. Jeho propojení s osou zajišťuje 3D
+tištěný díl: jedním koncem se zasune do vnitřního průměru ocelové trubky a druhým se nasadí na
+osu enkodéru. Enkodér umožňuje neomezené otáčení osy, které je následně zpracováno programem.
+
+Pedály obsahují potenciometry. Původní návrh počítal s přímým připojením potenciometrů k
+počítači ethernetovým kabelem. Toto řešení bylo později nahrazeno dvěma moduly ESP32: jeden
+snímá hodnoty pedálů a bezdrátově je předává protokolem ESP-NOW druhému modulu, který je
+připojen k Arduinu Leonardo sériovou linkou.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[
+        height=0.48\textheight,
+        keepaspectratio
+    ]{../stl/media/IMG_20250329_150255651.jpg}
+    \caption{Mechanická konstrukce pedálů a jejich uložení v základně.}
+    \label{fig:konstrukce-pedalu}
+\end{figure}
+
+\section{Pohon a přenos síly}
+Pro vytváření síly byl zvolen stejnosměrný motor 755, který byl vybrán s ohledem na poměr ceny a
+výkonu. Síla se z motoru na osu volantu přenáší řemenicemi a řemenem. Napnutí řemenu udržuje
+vlastní napínací součástka s pružinami; pružiny tlačí na řemen prostřednictvím ložiska.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[
+        height=0.48\textheight,
+        keepaspectratio
+    ]{../stl/media/IMG_20250329_150249465.jpg}
+    \caption{Dřevěná základna a 3D tištěné součásti použité při stavbě volantu.}
+    \label{fig:zakladna-volantu}
+\end{figure}
+
+Původně zvažovaná 3D tištěná ozubená kola byla odmítnuta kvůli křehkosti plastu a vyšší
+hlučnosti. Direct Drive, tedy motor připojený přímo k ose bez převodů, nebyl zvolen kvůli vysoké
+ceně motorů a větší náročnosti řešení.
+
+\chapter{Software}
+
+\section{Rozdělení programu}
+Programová část je rozdělena mezi tři mikrokontroléry. ESP32 u pedálů čte hodnoty jejich
+potenciometrů a odesílá je protokolem ESP-NOW. Druhý ESP32 data přijímá a posílá je sériovou
+linkou do Arduina Leonardo. ESP-NOW umožňuje přímou komunikaci mezi zařízeními ESP32 bez
+přístupového bodu Wi-Fi~\cite{espNow}.
+
+V kódu pedálů se v pravidelném cyklu čtou hodnoty plynu, brzdy a spojky. Přijímací ESP32 je
+předává jako řadu tří čísel oddělených čárkami. Program Leonardu tuto řadu načítá, rozparsuje a
+upraví hodnoty podle kalibračních mezí uložených v programu.
+
+\section{Vstupy a herní ovladač HID}
+Arduino Leonardo zpracovává polohu volantu, hodnoty pedálů a stav tří tlačítek. Enkodér je
+obsluhován pomocí přerušení: změna prvního kanálu a stav druhého kanálu určují směr otáčení.
+Výsledná hodnota se převede na osu volantu v rozsahu 0 až 1024. Hodnoty plynu, brzdy a spojky
+program přiřadí k osám ovladače a knihovna Joystick je odešle počítači jako zařízení HID.
+Knihovna podporuje osy i herní vstupy, například brzdu a plyn~\cite{joystickLibrary}.
+
+Následující výňatek ukazuje převod počtu kroků enkodéru na rozsah osy volantu. Zdrojovým
+souborem je \texttt{src/base (wip)/arduino/main.cpp}.
+
+\begin{lstlisting}[caption={Převod natočení na hodnotu osy volantu},label={lst:mapovani-volantu}]
+steerValueJoystick = constrain(
+    map(steerValue, -2560, 2560, 0, 1024),
+    0, 1024);
+\end{lstlisting}
+
+\section{Řízení motoru a omezení současného řešení}
+Program řídí motor pomocí dvou PWM výstupů. Směr působení a výkon odvozuje od polohy volantu
+vůči středové hodnotě; při návratu do středu jsou oba výstupy vypnuté. V současném kódu je
+hodnota PWM motoru navíc omezena.
+
+Je důležité rozlišovat toto řízení od plnohodnotného FFB. Aktuální program nepřijímá z počítače
+herní povely Force Feedback, ale mění výkon motoru podle natočení volantu. Jde tedy o jednoduchý
+návratový účinek, nikoli o reprodukci sil vypočtených závodní hrou. Zpětná vazba řízená herními
+povely by vyžadovala doplnit jejich příjem a zpracování.
+	\chapter{Když dokončuji práci}
+	
+	Každou práci je dobré zkontrolovat, aby v ní nebyly pravopisné chyby, nebyla těžkopádně napsaná
+	-- byla čtivá -- a neobsahovala žádný typografický nedostatek. Proto, když práci sepíšeš, nech
+	ji chvilku odležet, třeba týden. Pak si ji po sobě znovu přečti. Hned uvidíš, kolik věcí bys
+	napsal jinak případně kde tě bije do očí jaká chyba. Dej práci přečíst také svému školiteli a
+	případně češtináři. Zajistíš tak, že bude obsahovat méně chyb.
+	
+	Pak můžeš práci vytisknout a hurá do soutěže.
+	
+	\chapter*{Závěr}
+	
+	Věřím, že jsem ti spolu se šablonou poskytl několik tipů, jak napsat práci. Ať už jde o úplné
+	začátky s \LaTeX{}em. Či ukázku toho, co vše s ním zvládneš. Pokud bys měl k šabloně
+	libovolné dotazy, rouhodně se na mě obrať. \LaTeX tvé práci dodá určitou krásu, tak doufám, že
+	ti dodá sebevědomí a uspěješ při souteži. A i kdyby ne vzpomeň si, kolik ses toho musel naučit
+	a hned uvidíš o jaký kus ses posunul.
+	
+	%% literatura
+	\begin{thebibliography}{99}
+		\bibitem{sablonaSOC}
+		DOKULIL Jakub. \textit{Šablona pro psaní SOČ v programu \LaTeX} [online].
+		Brno, 2020 [cit. 2020-08-24]. Dostupné z:
+		\url{https://github.com/Kubiczek36/SOC_sablona}
+
+		\bibitem{LaTeXprirucka}
+		OETIKER, Tobias, Hubert PARTL, Irene HYNA, Elisabeth SCHEGL, Michal KOČER
+		a Pavel SÝKORA. \textit{Ne příliš stručný úvod do systému LaTeX2e} [online].
+		1998 [cit. 2020-08-24]. Dostupné z:
+		\url{https://www.jaroska.cz/elearning/informatika/typografie/lshort2e-cz.pdf}
+
+		\bibitem{wikibooksLaTeX}
+		\textit{Wikibooks: LaTeX} [online]. San Francisco (CA): Wikimedia Foundation,
+		2001- [cit. 2020-08-24]. Dostupné z:
+		\url{https://en.wikibooks.org/wiki/LaTeX}
+
+		\bibitem{stackExchange}
+		\textit{TeX - LaTeX Stack Exchange} [online]. Stack Exchange, 2020
+		[cit. 2020-09-01]. Dostupné z: \url{https://tex.stackexchange.com}
+
+		\bibitem{sspuLogo}
+		\textit{Střední škola průmyslová a umělecká Opava} [online].
+		[cit. 2023-11-11]. Dostupné z: \url{https://www.sspu-opava.cz}
+
+		\bibitem{citacePRO}
+		\textit{Citace PRO} [online]. Citace.com, 2020 [cit. 2020-08-31].
+		Dostupné z: \url{https://www.citacepro.com}
+
+		\bibitem{Born2019}
+		BORN, Max a Emil WOLF. \textit{Principles of optics: electromagnetic theory
+		of propagation, interference and diffraction of light}. 7th (expanded)
+		edition. Reprinted with corrections 2002. 15th printing 2019. Cambridge:
+		Cambridge University Press, 2019. ISBN 978-0-521-64222-4.
+
+		\bibitem{sidewinderFFB}
+		\textit{Microsoft SideWinder Force Feedback Wheel} [online]. COMBATSIM.com,
+		1999 [cit. 2026-11-24]. Dostupné z:
+		\url{https://www.combatsim.com/memb123/htm/jan99/ms-wheel.htm}
+
+		\bibitem{sidewinderProduct}
+		\textit{Microsoft Sidewinder Force Feedback Wheel W/Pedals \& Boxed --
+		Collection Only} [online]. Cash Generator. [cit. 2026-11-27]. Dostupné z:
+		\url{https://cashgenerator.co.uk/products/%
+			microsoft-sidewinder-force-feedback-wheel-w-pedals-boxed-collection-only}
+
+		\bibitem{mozaDirectDrive}
+		MOZA RACING. \textit{Direct Drive Wheels: Everything You Need To Know}
+		[online]. [cit. 2026-11-24]. Dostupné z:
+		\url{https://us.mozaracing.com/blogs/blog/direct-drive-wheels-everything-you-need-to-know}
+
+		\bibitem{arduinoLeonardo}
+		ARDUINO. \textit{Leonardo} [online]. [cit. 2026-11-24]. Dostupné z:
+		\url{https://docs.arduino.cc/hardware/leonardo/}
+
+		\bibitem{joystickLibrary}
+		HEIRONIMUS, Matthew. \textit{Arduino Joystick Library} [online]. GitHub.
+		[cit. 2026-11-24]. Dostupné z:
+		\url{https://github.com/MHeironimus/ArduinoJoystickLibrary}
+
+		\bibitem{espNow}
+		ESPRESSIF SYSTEMS. \textit{ESP-NOW} [online]. Arduino ESP32 Documentation.
+		[cit. 2026-11-24]. Dostupné z:
+		\url{https://docs.espressif.com/projects/arduino-esp32/en/latest/api/espnow.html}
+
+		\bibitem{geminiImage}
+		GOOGLE. \textit{Google Gemini} [online]. [cit. 2026-11-27]. Dostupné z:
+		\url{https://gemini.google.com/}
+	\end{thebibliography}
+	
+	%% obrázky 
+	\listoffigures
+	
+	%% tabulky
+	\listoftables
+	
+	\appendix %% začínají přílohy
+	
+	\titleformat{\chapter}[block]
+		{\scshape\bfseries\LARGE}
+		{Příloha \thechapter}{10pt}{\vspace{0pt}}
+		[\vspace{-22pt}] %% nastavení nadpisu u příloh
+	
+	
+	\chapter{%Příloha A 
+		Spot diagramy a další }
+	
+	
+\end{document}
