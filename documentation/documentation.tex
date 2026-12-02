@@ -305,7 +305,12 @@ openright
 		
 		\begin{figure}[h]
 			\centering
-			\includegraphics[width=0.8\linewidth]{../stl/media/IMG_20250322_231731697.jpg}
+			\IfFileExists{../stl/media/IMG_20250322_231731697.jpg}{%
+				\includegraphics[width=0.8\linewidth]{../stl/media/IMG_20250322_231731697.jpg}%
+			}{%
+				\fbox{\parbox[c][0.22\textheight][c]{0.76\linewidth}{\centering
+				\textit{Fotografie volantu chybí — doplnit soubor IMG\_20250322\_231731697.jpg.}}}%
+			}
 		\end{figure}
 		
 		\vspace{0.02 \textheight}
@@ -369,6 +374,16 @@ openright
 	čtivost. Anotace je formulována v přirozeném jazyce – obvykle ve větách. Anotace může používat
 	textových formulací z referovaného dokumentu, ale jako celek je formulován nově.“\\
 	Délka cca 100 – 250 slov
+
+	\noindent\textbf{Pracovní abstrakt projektu:} Práce se zabývá návrhem a konstrukcí herního
+	volantu se třemi pedály. Hlavní řídicí jednotku tvoří Arduino Leonardo, které předává vstupy
+	počítači jako zařízení USB HID. Natočení volantu snímá rotační enkodér GSOT59800 s deklarovaným
+	rozlišením 600 PPR. Hodnoty pedálů snímá první modul ESP32 a předává je přes ESP-NOW druhému
+	modulu ESP32; ten komunikuje s Leonardem sériovou linkou. Návratový účinek vytváří stejnosměrný
+	motor 755 přes řemenový převod a H-můstek BTS7960B. Funkčnost se ověřuje v systému Windows 11
+	a ve hře Euro Truck Simulator 2. Výsledky ověření, rozměrové údaje a některé parametry
+	komponent je nutné doplnit podle měření a finální sestavy. [NÁVRH / K OVĚŘENÍ: po dokončení
+	testů doplnit konkrétní výsledek a závěr o splnění cíle.]
 	
 	\vspace{18pt}
 	
@@ -383,6 +398,16 @@ openright
 	\noindent{\Large{\bfseries{Abstract}}}
 	
 	\noindent Write your abstract here! \lipsum[1] %% přepiš!!
+
+	\noindent\textbf{Working project abstract:} This project describes the design and
+	construction of a gaming steering wheel with three pedals. An Arduino Leonardo sends the
+controller inputs to a computer as a USB HID device. A GSOT59800 rotary encoder, specified as
+600 PPR, measures wheel rotation. One ESP32 reads the pedal potentiometers and sends their
+values to a second ESP32 using ESP-NOW; the receiving module forwards the data to the Leonardo
+over a serial connection. A DC 755 motor, belt transmission and BTS7960B H-bridge provide a
+return-to-center effect. The device is being checked in Windows 11 and Euro Truck Simulator 2.
+Measured results and final component details remain to be added. [PROPOSAL / TO VERIFY: add
+the verified test outcome and conclusion after testing.]
 	
 	\vspace{18pt}
 	
@@ -448,6 +473,27 @@ ukázky správného použití různých typů obsahu v odborné práci.
 %* předem definované cíle práce, 
 %* motivaci pro další čtení textu včetně stručného uvedení obsahu následujících kapitol 
 
+\section*{Zaměření maturitního projektu}
+Tato práce se věnuje návrhu a stavbě vlastního herního volantu se třemi pedály. Zařízení
+využívá Arduino Leonardo jako hlavní jednotku pro zpracování vstupů a komunikaci s počítačem
+ve standardu USB HID. Pedály jsou připojeny k samostatnému modulu ESP32; jejich data se
+přenášejí bezdrátově protokolem ESP-NOW do druhého modulu ESP32 a odtud sériovou linkou do
+Leonarda. Natočení volantu snímá rotační enkodér a stejnosměrný motor prostřednictvím řemenového
+převodu vytváří návratový účinek.
+
+Cílem praktické části je sestavit ovladatelné zařízení, které počítač rozpozná jako herní
+ovladač a které lze použít ve hře Euro Truck Simulator 2. Funkčnost se ověřuje také v okně
+Game Controllers systému Windows 11. Současné řízení motoru vrací volant směrem ke středové
+poloze; nejde o plnohodnotné Force Feedback řízené povely přicházejícími z hry. Rozsah práce
+zahrnuje mechanickou konstrukci, propojení mikrokontrolérů, programové zpracování vstupů a
+ověření sestavy. Podrobný průběh a výsledky jednotlivých testů budou doplněny na základě
+skutečného měření: [NÁVRH / K OVĚŘENÍ: doplnit motivaci volby tématu a konkrétní kritéria
+úspěšného dokončení].
+
+Teoretická část vysvětluje základní principy herních volantů, snímání polohy a přenosu síly.
+Následující kapitoly popisují konstrukci hardwaru, zapojení a software. Závěrečná praktická
+část má shrnout sestavení a testování; neověřené údaje jsou v pracovním textu výslovně označeny.
+
 
 \chapter{Teoretický úvod a analýza}
 
@@ -485,8 +531,8 @@ povely hry a podle nich řídila moment motoru~\cite{mozaDirectDrive}.
 \end{figure}
 
 \section{Volba řešení projektu}
-Pro snímání natočení byl zvolen rotační enkodér s rozlišením 600 PPR, protože umožňuje
-zaznamenávat otáčení volantu bez mechanického omezení počtu otáček. Pro zpětnou vazbu byl zvolen
+Pro snímání natočení byl zvolen rotační enkodér GSOT59800 s rozlišením 600 PPR, protože umožňuje
+zaznamenávat otáčení volantu bez mechanického omezení počtu otáček. Pro návratový účinek byl zvolen
 stejnosměrný motor 755 s přenosem síly pomocí řemenic a řemenu. Ozubená kola vytištěná na 3D
 tiskárně nebyla zvolena kvůli obavám z křehkosti plastu a vyšší hlučnosti. Přímý pohon Direct
 Drive byl pro projekt příliš nákladný a náročný.
@@ -496,36 +542,141 @@ podporu USB HID a z většího počtu pinů a výkonu oproti zvažovanému Ardui
 vestavěnou podporu USB v čipu ATmega32U4~\cite{arduinoLeonardo}; knihovna Arduino Joystick Library
 umožňuje této desce vystupovat vůči počítači jako herní ovladač HID~\cite{joystickLibrary}.
 
+\section{Snímání polohy a převod na vstup počítače}
+Rotační enkodér převádí otáčení své osy na elektrické impulzy. Změnou pořadí signálů na jeho
+dvou kanálech lze určit také směr otáčení. V použitém programu je změna kanálu A obsloužena
+přerušením a stav kanálu B se používá k rozhodnutí, zda se čítač natočení zvýší, nebo sníží.
+Hodnota čítače se následně převede na osu volantu. Konkrétní hranice mapování jsou součástí
+programu a jsou popsány v kapitole o softwaru; jejich praktickou kalibraci je třeba doložit
+testem.
+
+Rozhraní USB HID umožňuje operačnímu systému rozpoznat zařízení jako standardní vstupní
+ovladač. V tomto projektu Arduino Leonardo odesílá polohu volantu, hodnoty pedálů a stav
+tlačítek pomocí knihovny Arduino Joystick Library~\cite{joystickLibrary}. Samotné rozpoznání
+ovladače operačním systémem ještě nepotvrzuje správné nastavení všech os ve hře, proto se
+ověření rozděluje na kontrolu v systému Windows 11 a následnou zkoušku v Euro Truck Simulator 2.
+
+\section{Bezdrátový přenos dat pedálů}
+ESP-NOW je komunikační technologie určená pro přímé předávání dat mezi zařízeními ESP32 bez
+nutnosti připojení k přístupovému bodu Wi-Fi~\cite{espNow}. V projektu je použita pro přenos
+hodnot tří pedálů z vysílacího modulu ESP32 do přijímacího modulu. Přijímač následně předává
+údaje Arduinu Leonardo po sériové lince. Takové rozdělení umožňuje umístit pedály mimo základnu
+volantu bez přímého signálového kabelu mezi pedály a hlavní řídicí deskou.
+
+\section{Zpětný účinek a plnohodnotné Force Feedback}
+Motorový návratový účinek a Force Feedback řízený hrou nejsou totožné funkce. V aktuálním
+provedení program odvozuje směr a výkon motoru od hodnoty osy volantu. Ve zdrojovém kódu není
+zpracování herních povelů FFB, takže motor nereprodukuje síly vypočtené simulátorem. Toto
+vymezení je důležité při formulaci cíle i při vyhodnocení výsledku: práce popisuje volant
+s motorickým návratem do okolí středové polohy, nikoli hotové zařízení s herním FFB.
+
+\section{Cíl projektu}
+Cílem projektu je vytvořit volant připojitelný k počítači, který lze používat ve hře a který
+po natočení vytváří návratový účinek směrem k původní poloze. Součástí sestavy jsou také tři
+pedály. Funkčnost ověřuji ve hře Euro Truck Simulator 2 (ETS2) a v okně Game Controllers
+v systému Windows 11. Konkrétní průběh a výsledky testování budou doplněny: [DOPLNIT: co přesně
+se v ETS2 a v okně Game Controllers ověřuje a jaké jsou výsledky].
+
 \chapter{Hardware}
+
+Tato kapitola popisuje mechanické a elektronické části sestavy. Základní celek tvoří volant
+s osou a řemenovým pohonem, pedály s potenciometry, Arduino Leonardo, dva moduly ESP32 a
+motorový H-můstek. Přesné rozmístění vodičů a součástek je nutné číst společně s finálním
+schématem; pracovní repozitář obsahuje více variant zapojení a programu.
+
+\section{Přehled hlavních komponent}
+Tabulka~\ref{tab:komponenty} shrnuje součásti, jejichž použití vyplývá z dokumentace nebo bylo
+potvrzeno autorem. Neověřený typ či parametr je ponechán jako doplňující úkol, nikoli jako
+údaj o hotovém zařízení.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Přehled hlavních komponent projektu}
+	\label{tab:komponenty}
+	\begin{tabular}{p{0.24\textwidth}p{0.31\textwidth}p{0.35\textwidth}}
+		\toprule
+		Část sestavy & Použitá součást & Poznámka / stav údaje \\
+		\midrule
+		Hlavní řídicí jednotka & Arduino Leonardo & USB HID a zpracování vstupů \\
+		Bezdrátová komunikace & 2 moduly ESP32 & Jeden vysílá data pedálů, druhý je přijímá \\
+		Snímání natočení & Enkodér GSOT59800, 600 PPR & Přesné vysvětlení interpretace PPR doplnit \\
+		Snímání pedálů & 3 potenciometry & Hodnota přibližně 1~k$\Omega$ je pouze předběžná \\
+		Motor & DC 755 & Další parametry nejsou ověřeny \\
+		Motorový řadič & H-můstek BTS7960B & Konkrétní modul a zapojení doložit \\
+		Napájení motorové části & Externí zdroj 12~V & Proudová zatížitelnost a přesné zapojení doplnit \\
+		Mechanika & PVC, dřevo, ocelová trubka, 3D tisk & Rozměry a materiál jednotlivých dílů doplnit \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\noindent [NÁVRH / K OVĚŘENÍ: doplnit samostatnou tabulku s výrobcem, přesným označením,
+počtem kusů, cenou a zdrojem každé součástky. Ceny ani konkrétní modely nyní nejsou v podkladech.]
 
 \section{Mechanická konstrukce}
 Věnec volantu je vyroben z PVC trubky. Základna je zhotovena ze dřeva a osu tvoří ocelová
 trubka. Na 3D tiskárně byly vyrobeny součásti potřebné k uchycení elektroniky a mechanických
-částí, například remenice umistena na ose volantu.
+částí, například řemenice umístěná na ose volantu. Při výrobě 3D tištěných částí se používá
+materiál PLA a u částí, u kterých je požadována vyšší pevnost, PETG. Konkrétní přiřazení
+materiálů jednotlivým dílům bude doplněno: [DOPLNIT: které díly jsou z PLA a které z PETG].
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{../stl/media/IMG_20250322_231731697.jpg}
+	\IfFileExists{../stl/media/IMG_20250322_231731697.jpg}{%
+		\includegraphics[width=0.9\textwidth]{../stl/media/IMG_20250322_231731697.jpg}%
+	}{%
+		\fbox{\parbox[c][0.28\textheight][c]{0.86\textwidth}{\centering
+		\textit{Fotografie chybí — doplnit soubor IMG\_20250322\_231731697.jpg.}}}%
+	}
     \caption{Osa volantu, motor a řemenový převod při sestavování základny.}
     \label{fig:mechanika-volantu}
 \end{figure}
 
+Mechanická sestava přenáší pohyb rukou z věnce přes osu na řemenici. Řemen spojuje řemenici
+na ose volantu s pohonem motoru a pružinový napínák udržuje jeho napnutí; ložisko je v napínací
+části použito jako kontaktní prvek vůči řemenu. Tímto popisem se zachycuje princip konstrukce,
+nikoli rozměrový výkres. Rozměry osy, průměry řemenic, typ ložisek, způsob uchycení motoru a
+konkrétní spojovací materiál je třeba doplnit podle skutečně sestaveného prototypu:
+[NÁVRH / K OVĚŘENÍ: doplnit kótovaný výkres nebo fotografie s měřítkem].
+
+Věnec z PVC trubky a dřevěná základna tvoří hlavní nosné části. Ocelová trubka vytváří osu
+volantu, zatímco 3D tištěné součásti slouží zejména k uchycení a přenosu pohybu. Zda byly
+jednotlivé tištěné díly vyrobeny z PLA, nebo PETG, není zatím přesně přiřazeno. Materiál PETG
+je podle autora použit tam, kde je požadována vyšší pevnost; konkrétní díly je nutné určit.
+
 \section{Snímání natočení a pedály}
-Natočení volantu snímá rotační enkodér s rozlišením 600 PPR. Jeho propojení s osou zajišťuje 3D
+Natočení volantu snímá rotační enkodér GSOT59800 s rozlišením 600 PPR. Jeho propojení s osou zajišťuje 3D
 tištěný díl: jedním koncem se zasune do vnitřního průměru ocelové trubky a druhým se nasadí na
 osu enkodéru. Enkodér umožňuje neomezené otáčení osy, které je následně zpracováno programem.
 
-Pedály obsahují potenciometry. Původní návrh počítal s přímým připojením potenciometrů k
-počítači ethernetovým kabelem. Toto řešení bylo později nahrazeno dvěma moduly ESP32: jeden
-snímá hodnoty pedálů a bezdrátově je předává protokolem ESP-NOW druhému modulu, který je
-připojen k Arduinu Leonardo sériovou linkou.
+Sestava obsahuje tři pedály: plyn, brzdu a spojku. Jejich polohu snímají potenciometry; jejich
+přesný typ zatím není ověřen a bude doplněn: [DOPLNIT: typ a hodnota potenciometrů]. Hodnoty
+snímá první modul ESP32 a bezdrátově je předává protokolem ESP-NOW druhému modulu ESP32. Ten
+je následně odesílá sériovou linkou do Arduina Leonardo. Použitá hodnota potenciometrů se
+předběžně odhaduje na 1~k$\Omega$, tento údaj je však nutné ověřit.
+
+Vysílací modul čte tři analogové hodnoty odpovídající plynu, brzdě a spojce. V aktuálním
+zdrojovém kódu pro pedály jsou vstupy označeny jako GPIO 32, 33 a 34; pořadí přiřazení je
+plyn 32, brzda 33 a spojka 34. Jde o konfiguraci programu, kterou je před zveřejněním vhodné
+porovnat se skutečným zapojením. [NÁVRH / K OVĚŘENÍ: doplnit elektrické schéma s napájením,
+zemí, krajními vývody a běžcem každého potenciometru.]
+
+Pro správné zobrazení pedálů je třeba určit klidovou a plně sešlápnutou hodnotu každého
+potenciometru. Program obsahuje samostatné kalibrační meze pro plyn, brzdu a spojku; protože
+mezní hodnoty mohou záviset na mechanickém dorazu a konkrétním potenciometru, musí být ověřeny
+na skutečné sestavě. [NÁVRH / K OVĚŘENÍ: při kalibraci zaznamenat surovou hodnotu v obou
+koncových polohách každého pedálu a výsledný rozsah HID osy.]
 
 \begin{figure}[h]
     \centering
-    \includegraphics[
-        height=0.48\textheight,
-        keepaspectratio
-    ]{../stl/media/IMG_20250329_150255651.jpg}
+	\IfFileExists{../stl/media/IMG_20250329_150255651.jpg}{%
+		\includegraphics[
+			height=0.48\textheight,
+			keepaspectratio
+		]{../stl/media/IMG_20250329_150255651.jpg}%
+	}{%
+		\fbox{\parbox[c][0.28\textheight][c]{0.86\textwidth}{\centering
+		\textit{Fotografie pedálů chybí — doplnit soubor IMG\_20250329\_150255651.jpg.}}}%
+	}
     \caption{Mechanická konstrukce pedálů a jejich uložení v základně.}
     \label{fig:konstrukce-pedalu}
 \end{figure}
@@ -535,12 +686,33 @@ Pro vytváření síly byl zvolen stejnosměrný motor 755, který byl vybrán s
 výkonu. Síla se z motoru na osu volantu přenáší řemenicemi a řemenem. Napnutí řemenu udržuje
 vlastní napínací součástka s pružinami; pružiny tlačí na řemen prostřednictvím ložiska.
 
+Motor je ovládán přes H-můstek BTS7960B a sestava je napájena externím zdrojem 12~V. Další
+parametry zdroje, zapojení výkonové části a případná bezpečnostní omezení budou doplněny po
+ověření: [DOPLNIT: specifikace zdroje a zapojení H-můstku].
+
+H-můstek umožňuje řídit stejnosměrný motor v obou směrech změnou aktivní větve výkonového
+stupně. V programu jsou výstupy pro směr označeny RPWM a LPWM; při pohybu na jednu či druhou
+stranu se aktivuje odpovídající PWM výstup a opačný výstup se nastaví do neaktivního stavu.
+V okolí středové hodnoty 512 se oba výstupy vypnou. PWM představuje způsob řízení výkonu
+spínáním výstupu, konkrétní výsledný proud a síla však závisejí na motoru, napájení, mechanice
+a nastavení řadiče. Tyto hodnoty nejsou v dostupných podkladech změřeny.
+
+Protože motor vytváří mechanickou sílu, měla by být jeho zkouška prováděna s možností rychle
+odpojit napájení a s mechanikou bezpečně upevněnou. [NÁVRH / K OVĚŘENÍ: popsat skutečné
+bezpečnostní opatření, způsob nouzového vypnutí a kontrolu zahřívání motoru či řadiče; žádné
+z těchto opatření zatím není potvrzeno jako již realizované.]
+
 \begin{figure}[h]
     \centering
-    \includegraphics[
-        height=0.48\textheight,
-        keepaspectratio
-    ]{../stl/media/IMG_20250329_150249465.jpg}
+	\IfFileExists{../stl/media/IMG_20250329_150249465.jpg}{%
+		\includegraphics[
+			height=0.48\textheight,
+			keepaspectratio
+		]{../stl/media/IMG_20250329_150249465.jpg}%
+	}{%
+		\fbox{\parbox[c][0.28\textheight][c]{0.86\textwidth}{\centering
+		\textit{Fotografie základny chybí — doplnit soubor IMG\_20250329\_150249465.jpg.}}}%
+	}
     \caption{Dřevěná základna a 3D tištěné součásti použité při stavbě volantu.}
     \label{fig:zakladna-volantu}
 \end{figure}
@@ -551,15 +723,79 @@ ceně motorů a větší náročnosti řešení.
 
 \chapter{Software}
 
+Software koordinuje snímání natočení, přenos hodnot pedálů, odesílání HID vstupů a řízení
+motoru. Aktuální program je rozdělen do tří částí: kód pro Arduino Leonardo, vysílací program
+ESP32 u pedálů a přijímací program ESP32 u základny volantu. Tyto části jsou propojeny přes
+USB, ESP-NOW a sériovou linku.
+
+\section{Vývojové prostředí a organizace projektu}
+Konfigurace PlatformIO v repozitáři určuje pro Arduino Leonardo platformu AVR, desku Leonardo,
+framework Arduino a knihovnu Arduino Joystick Library. Konfigurace ESP32 používá platformu
+Espressif 32, desku ESP32 Dev Module a Arduino framework. Používaný kód je uložen ve složkách
+\texttt{src/base (wip)} a \texttt{src/pedals/esp32}. Ve složce \texttt{src/base} zůstává další
+varianta programu; dokumentace proto popisuje jen variantu potvrzenou jako aktuálně nahrávanou.
+
+\noindent [NÁVRH / K OVĚŘENÍ: doplnit verzi VS Code, PlatformIO, frameworků, knihovny Joystick
+a přesné označení vývojových desek ESP32. Tyto verze nejsou v dostupném popisu zaznamenány.]
+
 \section{Rozdělení programu}
 Programová část je rozdělena mezi tři mikrokontroléry. ESP32 u pedálů čte hodnoty jejich
 potenciometrů a odesílá je protokolem ESP-NOW. Druhý ESP32 data přijímá a posílá je sériovou
 linkou do Arduina Leonardo. ESP-NOW umožňuje přímou komunikaci mezi zařízeními ESP32 bez
 přístupového bodu Wi-Fi~\cite{espNow}.
 
+Pro aktuální sestavu se používá varianta programu ve složce \texttt{src/base (wip)}; program
+pedálového vysílače se nachází ve složce \texttt{src/pedals/esp32}. Ve zdrojových souborech
+jsou také starší nebo alternativní varianty, proto se následující popis vztahuje pouze k výše
+uvedené používané sestavě.
+
 V kódu pedálů se v pravidelném cyklu čtou hodnoty plynu, brzdy a spojky. Přijímací ESP32 je
 předává jako řadu tří čísel oddělených čárkami. Program Leonardu tuto řadu načítá, rozparsuje a
 upraví hodnoty podle kalibračních mezí uložených v programu.
+
+\subsection{Datový tok}
+Zpracování vstupu probíhá v několika navazujících krocích:
+\begin{enumerate}
+	\item Vysílací ESP32 čte analogové vstupy pedálů a sestaví datovou strukturu s hodnotami
+	spojky, brzdy a plynu.
+	\item Strukturu odešle druhému modulu ESP32 protokolem ESP-NOW.
+	\item Přijímací modul hodnoty zpracuje a po sériové lince předává textovou řadu ve pořadí
+	plyn, brzda, spojka; hodnoty oddělují čárky a řádek ukončuje znak nového řádku.
+	\item Arduino Leonardo načítá znaky do vyrovnávací paměti. Po přijetí konce řádku se pokusí
+	získat tři celá čísla a aktualizuje hodnoty pedálů.
+	\item Leonardo převede hodnoty na rozsah os ovladače, načte enkodér a tlačítka, nastaví
+	motorové výstupy a odešle stav HID.
+\end{enumerate}
+V kódu je rychlost obou sériových spojů nastavena na 9600 Bd. Vysílací smyčka pedálů obsahuje
+prodlevu 5 ms, zatímco přijímací ESP32 předává sériová data v hlavní smyčce bez explicitní
+prodlevy. Skutečná četnost přijatých aktualizací proto musí být změřena, pokud má být v práci
+uvedena jako výsledek.
+
+\subsection{Zpracování a kalibrace hodnot pedálů}
+Program Leonardu používá pro každý pedál dvě konstanty: výchozí hodnotu a horní mez mapování.
+Aktuálně nastavené hodnoty jsou uvedeny v tabulce~\ref{tab:kalibrace-pedalu}. Jde o hodnoty
+z programu, nikoli o nezávisle ověřené výsledky měření; po kalibraci se mají porovnat s reálně
+odečtenými hodnotami pedálů.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Konstanty mapování pedálů v programu Leonardu}
+	\label{tab:kalibrace-pedalu}
+	\begin{tabular}{lrr}
+		\toprule
+		Vstup & Výchozí konstanta & Horní konstanta \\
+		\midrule
+		Plyn & 1300 & 2120 \\
+		Brzda & 970 & 1620 \\
+		Spojka & 650 & 1320 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Převod omezuje výsledek na rozsah 0 až 1023. Konkrétní ověření musí potvrdit, že klidová
+a plně sešlápnutá poloha každého pedálu skutečně odpovídají koncům tohoto rozsahu a že pohyb
+osy ve hře má správný směr. [NÁVRH / K OVĚŘENÍ: doplnit tabulku naměřených minim, maxim a
+opakovaných hodnot pro každý pedál.]
 
 \section{Vstupy a herní ovladač HID}
 Arduino Leonardo zpracovává polohu volantu, hodnoty pedálů a stav tří tlačítek. Enkodér je
@@ -567,6 +803,11 @@ obsluhován pomocí přerušení: změna prvního kanálu a stav druhého kanál
 Výsledná hodnota se převede na osu volantu v rozsahu 0 až 1024. Hodnoty plynu, brzdy a spojky
 program přiřadí k osám ovladače a knihovna Joystick je odešle počítači jako zařízení HID.
 Knihovna podporuje osy i herní vstupy, například brzdu a plyn~\cite{joystickLibrary}.
+
+Tři tlačítka jsou v programu načítána přes vstupy s interním pull-up odporem. Změna jejich
+stavu se převádí na tři HID tlačítka. Poloha volantu se předává jako osa X, plyn jako throttle,
+brzda jako brake a spojka jako osa Z. Tím je doloženo programové přiřazení; zda je stejné
+mapování správně nakonfigurováno v ETS2, musí potvrdit praktická zkouška.
 
 Následující výňatek ukazuje převod počtu kroků enkodéru na rozsah osy volantu. Zdrojovým
 souborem je \texttt{src/base (wip)/arduino/main.cpp}.
@@ -577,6 +818,12 @@ steerValueJoystick = constrain(
     0, 1024);
 \end{lstlisting}
 
+Mapovací funkce převádí počítadlo enkodéru z intervalu $-2560$ až $2560$ do intervalu 0 až
+1024 a výsledek omezí na jeho hranice. Střed programu odpovídá hodnotě 512. Tyto meze jsou
+pevně zapsány ve zdrojovém kódu; jejich vztah ke skutečnému mechanickému rozsahu volantu a k
+rozlišení enkodéru je nutné ověřit kalibrací. [NÁVRH / K OVĚŘENÍ: uvést, kolik otáček nebo
+stupňů volantu odpovídá krajním hodnotám osy.]
+
 \section{Řízení motoru a omezení současného řešení}
 Program řídí motor pomocí dvou PWM výstupů. Směr působení a výkon odvozuje od polohy volantu
 vůči středové hodnotě; při návratu do středu jsou oba výstupy vypnuté. V současném kódu je
@@ -586,6 +833,151 @@ Je důležité rozlišovat toto řízení od plnohodnotného FFB. Aktuální pro
 herní povely Force Feedback, ale mění výkon motoru podle natočení volantu. Jde tedy o jednoduchý
 návratový účinek, nikoli o reprodukci sil vypočtených závodní hrou. Zpětná vazba řízená herními
 povely by vyžadovala doplnit jejich příjem a zpracování.
+
+Konkrétně program vytváří dvě PWM hodnoty pro opačné směry. Pro levou stranu se mapuje osa
+0 až 511 na PWM 255 až 60, pro pravou stranu osa 513 až 1024 na PWM 60 až 255. Výstupní PWM
+je následně omezeno na hodnotu 115; při přesné hodnotě osy 512 jsou oba směrové výstupy vypnuté.
+Tento údaj popisuje aktuální nastavení programu, nikoli změřenou rychlost, moment nebo bezpečnou
+mez motoru. Při praktické kalibraci je nutné ověřit, zda se volant skutečně vrací správným
+směrem a zda je chování plynulé.
+
+\section{Omezení a další softwarový rozvoj}
+Současná implementace je funkčním základem pro předávání os a tlačítek a pro lokálně řízený
+návrat motoru. Známým omezením je absence příjmu herních FFB povelů. Další možné oblasti
+ověření nebo úprav jsou zde uvedeny pouze jako plán, nikoli jako již realizované vlastnosti:
+\begin{itemize}
+	\item kontrola, zda přijímací ESP32 dostalo kompletní a aktuální datový paket před jeho
+	odesláním Leonardu;
+	\item definování bezpečného výchozího stavu motorových výstupů při chybě nebo ztrátě dat;
+	\item kalibrace rozsahu enkodéru a analogových os podle skutečně naměřených mezí;
+	\item případné zpracování herních FFB povelů v samostatné budoucí etapě.
+\end{itemize}
+[NÁVRH / K OVĚŘENÍ: určit, které z těchto bodů byly skutečně implementovány, které zůstávají
+otevřené a zda se mají uvádět jako další vývoj.]
+
+\chapter{Konstrukce a kompletace}
+
+Praktická realizace propojuje mechanické díly, elektroniku a software do jednoho ovladače.
+Repozitář obsahuje 3D modely součástí volantu a pedálů ve složce \texttt{stl}; dokumentace
+zároveň obsahuje fotografie sestavované mechaniky. Přesný postup modelování, nastavení tisku
+a pořadí montáže je třeba doplnit z vlastního průběhu práce, protože tyto údaje nelze spolehlivě
+odvodit pouze z hotových modelů a fotografií.
+
+\section{Příprava a výroba dílů}
+Před výrobou se stanoví rozměry dílů a jejich návaznost na dostupné součástky. U tohoto
+projektu se musí mechanické rozhraní přizpůsobit zejména ocelové trubce osy, hřídeli enkodéru,
+řemenicím, motoru a pedálovým potenciometrům. [NÁVRH / K OVĚŘENÍ: popsat skutečný CAD program,
+způsob měření, použité tolerance a postup kontroly modelů před tiskem.]
+
+Mechanické díly se vyrábějí kombinací dřevěné základny, PVC trubky, ocelové trubky a 3D tisku.
+Při tisku se používají PLA a PETG; PETG je zvoleno pro některé části, kde je vyžadována vyšší
+pevnost. Tiskárna, výška vrstvy, výplň, orientace dílů, podpěry a délka tisku nejsou v podkladech
+potvrzeny. [NÁVRH / K OVĚŘENÍ: doplnit tabulku každého tištěného dílu, materiálu a skutečného
+nastavení výroby; neuvádět doporučené nastavení jako již použité.]
+
+\section{Montáž mechanické sestavy}
+Základna nese osu volantu, motor, napínací část řemenu a součásti pro vedení či uchycení
+elektroniky. Věnec je spojen s osou; řemenový převod přenáší působení motoru. Pedály jsou
+uloženy v samostatné konstrukci a jejich pohyb se převádí na otáčení potenciometrů. Konkrétní
+způsob upevnění, pořadí montáže a použité spojovací prvky je třeba popsat podle skutečné
+montáže. [NÁVRH / K OVĚŘENÍ: vložit fotografie jednotlivých etap a očíslovat v nich hlavní
+mechanické součásti.]
+
+\section{Zapojení a oživení}
+Elektronika se skládá z hlavní desky Arduino Leonardo, vysílací a přijímací desky ESP32,
+enkodéru, tří potenciometrů, tří tlačítek a výkonové větve motoru. Pedálový vysílač komunikuje
+s přijímačem přes ESP-NOW, přijímač komunikuje s Leonardem po sériové lince a Leonardo se
+počítačem přes USB. Motorová část používá H-můstek BTS7960B a externí napájení 12~V.
+
+Před prvním zapnutím je vhodné ověřit správnost polarity napájení, společné referenční země
+řídicí a výkonové části, pevnost vodičů a volný pohyb mechanismu. Jde o navržený kontrolní
+postup, nikoli potvrzení, že byly všechny kontroly již provedeny. [NÁVRH / K OVĚŘENÍ: doplnit
+skutečné zapojení, fotografii kabeláže a seznam provedených kontrol před zapnutím.]
+
+\chapter{Testování a výsledky}
+
+Funkčnost se ověřuje ve hře Euro Truck Simulator 2 a v okně Game Controllers systému Windows 11.
+Testy je třeba provádět po jednotlivých částech, aby bylo možné rozlišit chybu snímače, přenosu,
+mapování vstupu, herního nastavení a motorového řízení. Níže uvedený postup je návrhem struktury
+ověření; výsledek se doplní až po skutečném provedení testů.
+
+\section{Kontrola rozpoznání a os ve Windows 11}
+V okně Game Controllers lze ověřit, zda se zařízení po připojení USB zobrazí jako ovladač a
+zda se hodnoty jeho os a tlačítek mění při pohybu volantu a pedálů. Při zkoušce se zaznamená
+názvem zobrazené zařízení, reakce jednotlivých vstupů a případné odchylky. [NÁVRH / K OVĚŘENÍ:
+doplnit přesný název ovladače, kroky otevření okna a skutečný výsledek každé osy.]
+
+\section{Ověření ve hře Euro Truck Simulator 2}
+Ve hře je nutné zkontrolovat přiřazení volantu, plynu, brzdy a spojky. U každého vstupu se
+ověří, zda hra reaguje na správný fyzický ovládací prvek a zda se hodnota mění správným směrem.
+Samostatně se vyzkouší motorický návrat volantu a posoudí se, zda jeho chování odpovídá záměru.
+Tento popis stanovuje kontrolní body, neříká však, že všechny testy již dopadly úspěšně.
+[NÁVRH / K OVĚŘENÍ: zaznamenat nastavení ovladače v ETS2, verzi hry, výsledek jednotlivých
+zkoušek a případné problémy.]
+
+\section{Zkušební tabulka}
+Tabulka~\ref{tab:testy} slouží jako pracovní protokol. Do sloupce výsledku patří pouze skutečně
+pozorovaný výsledek; doba testu, opakování a případné naměřené hodnoty se doplní po provedení.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Návrh zkušebního protokolu – výsledky je nutné doplnit}
+	\label{tab:testy}
+	\begin{tabular}{p{0.25\textwidth}p{0.34\textwidth}p{0.29\textwidth}}
+		\toprule
+		Zkouška & Co se ověřuje & Skutečný výsledek \\
+		\midrule
+		Rozpoznání USB HID & Zobrazení zařízení v Game Controllers & [DOPLNIT] \\
+		Osa volantu & Směr a rozsah změny při otáčení & [DOPLNIT] \\
+		Plyn, brzda, spojka & Samostatná a správně orientovaná reakce os & [DOPLNIT] \\
+		Tlačítka & Reakce tří tlačítek v diagnostice & [DOPLNIT] \\
+		ESP-NOW & Průběžný příjem aktuálních hodnot pedálů & [DOPLNIT] \\
+		Motor & Návratový účinek, směr a chování u středu & [DOPLNIT] \\
+		ETS2 & Rozpoznání a použití ovladačů ve hře & [DOPLNIT] \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Vyhodnocení a známá omezení}
+Z dostupného programu lze doložit mapování os, čtení tří tlačítek, přenos tří hodnot pedálů a
+řízení motoru podle polohy osy. Zatím nejsou zaznamenány měřené hodnoty přesnosti, opakovatelnosti,
+odezvy, síly motoru ani úspěšnosti jednotlivých testů v ETS2. Tyto výsledky nelze nahradit
+odhadovanými čísly. [NÁVRH / K OVĚŘENÍ: doplnit tabulku skutečných výsledků včetně podmínek
+testování a závěru, zda daný požadavek splňuje.]
+
+\chapter{Závěr projektu}
+
+Cílem maturitního projektu je sestavit herní volant se třemi pedály, který se připojí k počítači
+jako USB HID zařízení a který vytváří návratový účinek motoru. Návrh využívá Arduino Leonardo,
+dva moduly ESP32, rotační enkodér GSOT59800, stejnosměrný motor 755 s řemenovým převodem a
+H-můstek BTS7960B. Pedálové hodnoty se přenášejí přes ESP-NOW a následně sériovou linkou do
+hlavní jednotky.
+
+Z podkladů je možné popsat konstrukční návrh a implementované principy programu. Konečné
+zhodnocení splnění cíle však vyžaduje doplnit výsledek zkoušek v systému Windows 11 a ve hře
+Euro Truck Simulator 2. Současná motorová funkce je návratová, nikoli plnohodnotné herní Force
+Feedback. [NÁVRH / K OVĚŘENÍ: po dokončení testů doplnit, které cíle byly splněny, co zůstalo
+nedokončeno a jak se zařízení chovalo v praxi.]
+
+Při realizaci je možné doložit využití 3D tisku, návrh mechanického převodu, práci s více
+mikrokontroléry a propojení bezdrátového přenosu s USB HID vstupem. Konkrétní problémy během
+vývoje, jejich příčiny a řešení zatím nejsou popsány. [NÁVRH / K OVĚŘENÍ: doplnit nejvýznamnější
+problém, postup jeho diagnostiky a ověřené řešení.]
+
+Možný další rozvoj zahrnuje přesnější kalibraci vstupů, doplnění úplného technického schématu,
+ověření bezpečného řízení motoru a případný vývoj zpracování herních FFB povelů. Jde o náměty,
+nikoli o potvrzené vlastnosti nebo závazný plán: [NÁVRH / K OVĚŘENÍ: ponechat jen rozšíření,
+která autor skutečně plánuje].
+
+\section{Použité odborné zdroje a jejich doplnění}
+Teoretický popis USB HID pro Arduino Leonardo vychází z dokumentace výrobce desky
+~\cite{arduinoLeonardo}; informace o knihovně pro herní ovladač vycházejí z dokumentace Arduino
+Joystick Library~\cite{joystickLibrary}. Popis ESP-NOW se opírá o dokumentaci Espressif
+~\cite{espNow}. Principy typů pohonu jsou podloženy zdrojem k Direct Drive~\cite{mozaDirectDrive}.
+Před odevzdáním je potřeba doplnit zdroje pro přesná označení a parametry enkodéru GSOT59800,
+motoru 755, H-můstku BTS7960B, potenciometrů a externího zdroje 12~V. [NÁVRH / K OVĚŘENÍ:
+do seznamu literatury přidat datasheety nebo stránky výrobce skutečně použitých komponent a
+uvést datum přístupu.]
 	\chapter{Když dokončuji práci}
 	
 	Každou práci je dobré zkontrolovat, aby v ní nebyly pravopisné chyby, nebyla těžkopádně napsaná
@@ -691,6 +1083,55 @@ povely by vyžadovala doplnit jejich příjem a zpracování.
 	
 	\chapter{%Příloha A 
 		Spot diagramy a další }
+
+	\chapter{Konfigurace pinů a komunikace}
+	Následující tabulka zachycuje přiřazení, které je uvedeno v aktuální variantě programu
+	\texttt{src/base (wip)}. Jde o nastavení ve zdrojovém kódu; před odevzdáním je třeba ověřit,
+	že odpovídá skutečnému zapojení a používaným deskám.
+
+	\begin{table}[htbp]
+		\centering
+		\caption{Přiřazení vstupů a výstupů podle zdrojového kódu}
+		\label{tab:piny-programu}
+		\begin{tabular}{lll}
+			\toprule
+			Zařízení & Funkce & Označení v programu \\
+			\midrule
+			Arduino Leonardo & Tlačítka & D9, D8, D7 \\
+			Arduino Leonardo & Kanály enkodéru & D2 (A), D3 (B) \\
+			Arduino Leonardo & Řízení motoru & D6 (RPWM), D5 (LPWM) \\
+			ESP32 pedálů & Plyn, brzda, spojka & GPIO32, GPIO33, GPIO34 \\
+			ESP32 přijímač & Sériový RX/TX & GPIO16, GPIO17 \\
+			Sériová linka & Přenos do Leonardu & 9600 Bd \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\noindent [NÁVRH / K OVĚŘENÍ: doplnit schéma se společnou zemí, napájením, označením
+	konektorů a kontrolou, zda pojmenování RX/TX odpovídá fyzickému zapojení vodičů.]
+
+	\chapter{Pracovní protokol ověření}
+	Při závěrečné kontrole se pro každý vstup zaznamená datum testu, konfigurace, očekávaná
+	reakce a skutečný výsledek. Záznam níže je připraven k vyplnění a nepředstavuje již dosažený
+	výsledek.
+
+	\begin{table}[htbp]
+		\centering
+		\caption{Prázdný záznam závěrečného testu}
+		\label{tab:protokol-testu}
+		\begin{tabular}{p{0.20\textwidth}p{0.23\textwidth}p{0.23\textwidth}p{0.22\textwidth}}
+			\toprule
+			Vstup / funkce & Očekávaná reakce & Pozorovaná reakce & Vyhověl / poznámka \\
+			\midrule
+			Volant & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
+			Plyn & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
+			Brzda & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
+			Spojka & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
+			Tlačítka & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
+			Návratový účinek & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
 	
 	
 \end{document}
