@@ -3,17 +3,17 @@
 #define button1 9
 #define button2 8
 #define button3 7
-#define encoderA 2
-#define encoderB 3
-#define RPWM 6
-#define LPWM 5
+#define encoderA 3
+#define encoderB 2
+#define RPWM 5
+#define LPWM 6
 
-#define defClutch 650
-#define defBreak  970
-#define defGas    1300
-#define maxClutch 1320
-#define maxBreak  1620
-#define maxGas    2120
+#define defClutch 2637
+#define defBreak  3219
+#define defGas    3294
+#define maxClutch 2180
+#define maxBreak  2609
+#define maxGas    2721
 
 Joystick_ Joystick(0x1, JOYSTICK_TYPE_JOYSTICK, 3, 0, true, false, true, false, false, false, false, true, false, true, true);
 
@@ -64,8 +64,8 @@ void setup() {
     analogWrite(RPWM, 0);
     analogWrite(LPWM, 0);
 
-    Serial.begin(9600);
-    Serial1.begin(9600);
+    Serial.begin(115200);
+    Serial1.begin(115200);
     Joystick.begin();
 }
 
@@ -97,9 +97,6 @@ void loop() {
     steerValueJoystick = constrain(map(steerValue, -2560, 2560, 0, 1024), 0, 1024);
     int motorRight = map(steerValueJoystick, 513, 1024, 60, 255);
     int motorLeft  = map(steerValueJoystick, 0, 511, 255, 60); // normalne je misto 115 255 ale rozbil se mi motorek
-
-
-    Serial.println(motorRight);
     if (steerValueJoystick < 512) { analogWrite(LPWM, motorLeft > 115 ? 115: motorLeft); digitalWrite(RPWM, LOW); }
     else if (steerValueJoystick > 512) { analogWrite(RPWM, motorRight > 115 ? 115: motorRight); digitalWrite(LPWM, LOW); }
     else { analogWrite(RPWM, 0); analogWrite(LPWM, 0); }

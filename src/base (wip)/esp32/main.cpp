@@ -1,12 +1,6 @@
+#include <Arduino.h>
 #include <esp_now.h>
 #include <WiFi.h>
-
-#define defClutch 550
-#define defBreak 850
-#define defGas 1100
-#define maxClutch 1200
-#define maxBreak 1500
-#define maxGas 2000 
 
 typedef struct dataS {
   int clutchValue;
@@ -15,20 +9,26 @@ typedef struct dataS {
 } dataS;
 
 dataS data;
+portMUX_TYPE dataMux = portMUX_INITIALIZER_UNLOCKED;
+bool dataReady = false;
 
 void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
-  memcpy(&data, incomingData, sizeof(data));
-  Serial.print("break: ");
-  Serial.println(data.breakValue);
-  Serial.print("gas: ");
-  Serial.println(data.gasValue);
-  Serial.print("clutch: ");
-  Serial.println(data.clutchValue);
+  if (len != sizeof(data)) {
+    Serial.println("ESP-NOW packet size mismatch");
+    return;
+  }
+
+  dataS incoming;
+  memcpy(&incoming, incomingData, sizeof(incoming));
+  portENTER_CRITICAL(&dataMux);
+  data = incoming;
+  dataReady = true;
+  portEXIT_CRITICAL(&dataMux);
 }
  
 void setup() {
-  Serial.begin(9600);
-  Serial2.begin(9600, SERIAL_8N1, 16, 17); 
+  Serial.begin(115200);
+  Serial2.begin(115200, SERIAL_8N1, 16, 17);
   
   WiFi.mode(WIFI_MODE_STA);
 
@@ -40,5 +40,17 @@ void setup() {
 }
  
 void loop() {
-  Serial2.printf("%d,%d,%d\n", data.gasValue, data.breakValue, data.clutchValue); 
+  dataS latest;
+  bool sendData = false;
+  portENTER_CRITICAL(&dataMux);
+  if (dataReady) {
+    latest = data;
+    dataReady = false;
+    sendData = true;
+  }
+  portEXIT_CRITICAL(&dataMux);
+
+  if (sendData) {
+    Serial2.printf("%d,%d,%d\n", latest.gasValue, latest.breakValue, latest.clutchValue);
+  }
 }
