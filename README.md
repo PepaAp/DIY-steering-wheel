@@ -102,10 +102,9 @@ Use the same command for the other projects, changing the path as needed. If Pla
 
 ### Wiring diagram
 
-<div style="position: relative; width: 100%; padding-top: calc(max(56.25%, 400px));">
-  <iframe src="https://app.cirkitdesigner.com/project/f1c80817-fc01-414b-a5b8-d68fa57e7eee?view=interactive_preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
-</div>
-<p style="margin-top: 5px;">Edit this project interactively in <a href="https://app.cirkitdesigner.com/project/f1c80817-fc01-414b-a5b8-d68fa57e7eee" target="_blank">Cirkit Designer</a>.</p>
+![Wiring diagram](images/curcuit.png)
+
+[Open and edit the wiring diagram in Cirkit Designer](https://app.cirkitdesigner.com/project/f1c80817-fc01-414b-a5b8-d68fa57e7eee).
 
 The repository also contains alternative firmware variants. Compare the diagram with the completed assembly before making wiring changes.
 
