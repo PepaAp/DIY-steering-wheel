@@ -184,6 +184,29 @@ openright
 \definecolor{darkviolet}{rgb}{0.58, 0.0, 0.83}
 \definecolor{royalblue}{rgb}{0.25, 0.41, 0.88}
 \definecolor{crimson}{rgb}{0.86, 0.8, 0.24}
+\definecolor{codebackground}{rgb}{0.95, 0.96, 0.98}
+\definecolor{codeframe}{rgb}{0.72, 0.77, 0.84}
+
+\lstdefinestyle{Code}{
+	language=C++,
+	backgroundcolor=\color{codebackground},
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	captionpos=b,
+	columns=fullflexible,
+	commentstyle=\color{mediumgray}\itshape,
+	frame=single,
+	keepspaces=true,
+	keywordstyle=\color{mediumblue}\bfseries,
+	numbers=left,
+	numbersep=8pt,
+	numberstyle=\tiny\color{mediumgray},
+	rulecolor=\color{codeframe},
+	showstringspaces=false,
+	stringstyle=\color{forestgreen},
+	tabsize=2
+}
+\lstset{style=Code}
 
 % Nastavení pro Python
 \lstdefinestyle{Python}{
@@ -305,11 +328,11 @@ openright
 		
 		\begin{figure}[h]
 			\centering
-			\IfFileExists{../stl/media/IMG_20250322_231731697.jpg}{%
-				\includegraphics[width=0.8\linewidth]{../stl/media/IMG_20250322_231731697.jpg}%
+			\IfFileExists{../images/cover/IMG_20261215_234235921.jpg}{%
+				\includegraphics[width=0.8\linewidth]{../images/cover/IMG_20261215_234235921.jpg}%
 			}{%
 				\fbox{\parbox[c][0.22\textheight][c]{0.76\linewidth}{\centering
-				\textit{Fotografie volantu chybí — doplnit soubor IMG\_20250322\_231731697.jpg.}}}%
+				\textit{Fotografie na obálku chybí.}}}%
 			}
 		\end{figure}
 		
@@ -551,8 +574,8 @@ programu a jsou popsány v kapitole o softwaru; jejich praktickou kalibraci je t
 testem.
 
 Rozhraní USB HID umožňuje operačnímu systému rozpoznat zařízení jako standardní vstupní
-ovladač. V tomto projektu Arduino Leonardo odesílá polohu volantu, hodnoty pedálů a stav
-tlačítek pomocí knihovny Arduino Joystick Library~\cite{joystickLibrary}. Samotné rozpoznání
+ovladač. V tomto projektu Arduino Leonardo odesílá polohu volantu a hodnoty pedálů pomocí
+knihovny Arduino Joystick Library~\cite{joystickLibrary}. Samotné rozpoznání
 ovladače operačním systémem ještě nepotvrzuje správné nastavení všech os ve hře, proto se
 ověření rozděluje na kontrolu v systému Windows 11 a následnou zkoušku v Euro Truck Simulator 2.
 
@@ -591,8 +614,6 @@ potvrzeno autorem. Neověřený typ či parametr je ponechán jako doplňující
 
 \begin{table}[htbp]
 	\centering
-	\caption{Přehled hlavních komponent projektu}
-	\label{tab:komponenty}
 	\begin{tabular}{p{0.24\textwidth}p{0.31\textwidth}p{0.35\textwidth}}
 		\toprule
 		Část sestavy & Použitá součást & Poznámka / stav údaje \\
@@ -607,6 +628,8 @@ potvrzeno autorem. Neověřený typ či parametr je ponechán jako doplňující
 		Mechanika & PVC, dřevo, ocelová trubka, 3D tisk & Rozměry a materiál jednotlivých dílů doplnit \\
 		\bottomrule
 	\end{tabular}
+	\caption{Přehled hlavních komponent projektu}
+	\label{tab:komponenty}
 \end{table}
 
 \noindent [NÁVRH / K OVĚŘENÍ: doplnit samostatnou tabulku s výrobcem, přesným označením,
@@ -621,13 +644,17 @@ materiálů jednotlivým dílům bude doplněno: [DOPLNIT: které díly jsou z P
 
 \begin{figure}[h]
     \centering
-	\IfFileExists{../stl/media/IMG_20250322_231731697.jpg}{%
-		\includegraphics[width=0.9\textwidth]{../stl/media/IMG_20250322_231731697.jpg}%
+	\IfFileExists{../images/base/IMG_20261215_234324313.jpg}{%
+		\includegraphics[
+			width=0.9\textwidth,
+			height=0.48\textheight,
+			keepaspectratio
+		]{../images/base/IMG_20261215_234324313.jpg}%
 	}{%
 		\fbox{\parbox[c][0.28\textheight][c]{0.86\textwidth}{\centering
-		\textit{Fotografie chybí — doplnit soubor IMG\_20250322\_231731697.jpg.}}}%
+		\textit{Fotografie základny chybí.}}}%
 	}
-    \caption{Osa volantu, motor a řemenový převod při sestavování základny.}
+    \caption{Dřevěná základna s uloženým motorem, převodem a elektronikou.}
     \label{fig:mechanika-volantu}
 \end{figure}
 
@@ -667,17 +694,29 @@ na skutečné sestavě. [NÁVRH / K OVĚŘENÍ: při kalibraci zaznamenat surovo
 koncových polohách každého pedálu a výsledný rozsah HID osy.]
 
 \begin{figure}[h]
-    \centering
-	\IfFileExists{../stl/media/IMG_20250329_150255651.jpg}{%
-		\includegraphics[
-			height=0.48\textheight,
-			keepaspectratio
-		]{../stl/media/IMG_20250329_150255651.jpg}%
-	}{%
-		\fbox{\parbox[c][0.28\textheight][c]{0.86\textwidth}{\centering
-		\textit{Fotografie pedálů chybí — doplnit soubor IMG\_20250329\_150255651.jpg.}}}%
-	}
-    \caption{Mechanická konstrukce pedálů a jejich uložení v základně.}
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\IfFileExists{../images/pedals/IMG_20261215_225449646.jpg}{%
+			\includegraphics[width=\linewidth]{../images/pedals/IMG_20261215_225449646.jpg}%
+		}{%
+			\fbox{\parbox[c][0.28\textheight][c]{0.9\linewidth}{\centering
+			\textit{Fotografie pedálů chybí.}}}%
+		}
+		\subcaption{Celkový pohled na sestavu pedálů.}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\IfFileExists{../images/pedals/IMG_20261215_225501908.jpg}{%
+			\includegraphics[width=\linewidth]{../images/pedals/IMG_20261215_225501908.jpg}%
+		}{%
+			\fbox{\parbox[c][0.28\textheight][c]{0.9\linewidth}{\centering
+			\textit{Fotografie pedálů chybí.}}}%
+		}
+		\subcaption{Boční pohled na pedály a jejich pružinové mechanismy.}
+	\end{subfigure}
+	\caption{Mechanická konstrukce pedálů a jejich uložení v základně.}
     \label{fig:konstrukce-pedalu}
 \end{figure}
 
@@ -701,21 +740,6 @@ Protože motor vytváří mechanickou sílu, měla by být jeho zkouška provád
 odpojit napájení a s mechanikou bezpečně upevněnou. [NÁVRH / K OVĚŘENÍ: popsat skutečné
 bezpečnostní opatření, způsob nouzového vypnutí a kontrolu zahřívání motoru či řadiče; žádné
 z těchto opatření zatím není potvrzeno jako již realizované.]
-
-\begin{figure}[h]
-    \centering
-	\IfFileExists{../stl/media/IMG_20250329_150249465.jpg}{%
-		\includegraphics[
-			height=0.48\textheight,
-			keepaspectratio
-		]{../stl/media/IMG_20250329_150249465.jpg}%
-	}{%
-		\fbox{\parbox[c][0.28\textheight][c]{0.86\textwidth}{\centering
-		\textit{Fotografie základny chybí — doplnit soubor IMG\_20250329\_150249465.jpg.}}}%
-	}
-    \caption{Dřevěná základna a 3D tištěné součásti použité při stavbě volantu.}
-    \label{fig:zakladna-volantu}
-\end{figure}
 
 Původně zvažovaná 3D tištěná ozubená kola byla odmítnuta kvůli křehkosti plastu a vyšší
 hlučnosti. Direct Drive, tedy motor připojený přímo k ose bez převodů, nebyl zvolen kvůli vysoké
@@ -763,7 +787,7 @@ Zpracování vstupu probíhá v několika navazujících krocích:
 	plyn, brzda, spojka; hodnoty oddělují čárky a řádek ukončuje znak nového řádku.
 	\item Arduino Leonardo načítá znaky do vyrovnávací paměti. Po přijetí konce řádku se pokusí
 	získat tři celá čísla a aktualizuje hodnoty pedálů.
-	\item Leonardo převede hodnoty na rozsah os ovladače, načte enkodér a tlačítka, nastaví
+	\item Leonardo převede hodnoty na rozsah os ovladače, načte enkodér, nastaví
 	motorové výstupy a odešle stav HID.
 \end{enumerate}
 V kódu je rychlost obou sériových spojů nastavena na 9600 Bd. Vysílací smyčka pedálů obsahuje
@@ -779,8 +803,6 @@ odečtenými hodnotami pedálů.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Konstanty mapování pedálů v programu Leonardu}
-	\label{tab:kalibrace-pedalu}
 	\begin{tabular}{lrr}
 		\toprule
 		Vstup & Výchozí konstanta & Horní konstanta \\
@@ -790,6 +812,8 @@ odečtenými hodnotami pedálů.
 		Spojka & 650 & 1320 \\
 		\bottomrule
 	\end{tabular}
+	\caption{Konstanty mapování pedálů v programu Leonardu}
+	\label{tab:kalibrace-pedalu}
 \end{table}
 
 Převod omezuje výsledek na rozsah 0 až 1023. Konkrétní ověření musí potvrdit, že klidová
@@ -798,24 +822,41 @@ osy ve hře má správný směr. [NÁVRH / K OVĚŘENÍ: doplnit tabulku naměř
 opakovaných hodnot pro každý pedál.]
 
 \section{Vstupy a herní ovladač HID}
-Arduino Leonardo zpracovává polohu volantu, hodnoty pedálů a stav tří tlačítek. Enkodér je
-obsluhován pomocí přerušení: změna prvního kanálu a stav druhého kanálu určují směr otáčení.
+Arduino Leonardo zpracovává polohu volantu a hodnoty pedálů. Enkodér je obsluhován pomocí
+přerušení: změna prvního kanálu a stav druhého kanálu určují směr otáčení.
 Výsledná hodnota se převede na osu volantu v rozsahu 0 až 1024. Hodnoty plynu, brzdy a spojky
 program přiřadí k osám ovladače a knihovna Joystick je odešle počítači jako zařízení HID.
 Knihovna podporuje osy i herní vstupy, například brzdu a plyn~\cite{joystickLibrary}.
 
-Tři tlačítka jsou v programu načítána přes vstupy s interním pull-up odporem. Změna jejich
-stavu se převádí na tři HID tlačítka. Poloha volantu se předává jako osa X, plyn jako throttle,
-brzda jako brake a spojka jako osa Z. Tím je doloženo programové přiřazení; zda je stejné
+Poloha volantu se předává jako osa X, plyn jako throttle, brzda jako brake a spojka jako osa Z.
+Tím je doloženo programové přiřazení; zda je stejné
 mapování správně nakonfigurováno v ETS2, musí potvrdit praktická zkouška.
 
-Následující výňatek ukazuje převod počtu kroků enkodéru na rozsah osy volantu. Zdrojovým
-souborem je \texttt{src/base (wip)/arduino/main.cpp}.
+Následující výňatek ukazuje převod počtu kroků enkodéru na rozsah osy volantu, řízení
+motorového výstupu a odeslání hodnoty do HID. Zdrojovým souborem je
+\texttt{src/base (wip)/arduino/main.cpp}.
 
-\begin{lstlisting}[caption={Převod natočení na hodnotu osy volantu},label={lst:mapovani-volantu}]
+\begin{lstlisting}[caption={Převod natočení, řízení motoru a odeslání osy HID},label={lst:mapovani-volantu}]
 steerValueJoystick = constrain(
     map(steerValue, -2560, 2560, 0, 1024),
     0, 1024);
+
+int motorRight = map(steerValueJoystick, 513, 1024, 60, 255);
+int motorLeft = map(steerValueJoystick, 0, 511, 255, 60);
+
+if (steerValueJoystick < 512) {
+    analogWrite(LPWM, motorLeft > 115 ? 115 : motorLeft);
+    digitalWrite(RPWM, LOW);
+} else if (steerValueJoystick > 512) {
+    analogWrite(RPWM, motorRight > 115 ? 115 : motorRight);
+    digitalWrite(LPWM, LOW);
+} else {
+    analogWrite(RPWM, 0);
+    analogWrite(LPWM, 0);
+}
+
+Joystick.setXAxis(steerValueJoystick);
+Joystick.sendState();
 \end{lstlisting}
 
 Mapovací funkce převádí počítadlo enkodéru z intervalu $-2560$ až $2560$ do intervalu 0 až
@@ -842,7 +883,7 @@ mez motoru. Při praktické kalibraci je nutné ověřit, zda se volant skutečn
 směrem a zda je chování plynulé.
 
 \section{Omezení a další softwarový rozvoj}
-Současná implementace je funkčním základem pro předávání os a tlačítek a pro lokálně řízený
+Současná implementace je funkčním základem pro předávání os a pro lokálně řízený
 návrat motoru. Známým omezením je absence příjmu herních FFB povelů. Další možné oblasti
 ověření nebo úprav jsou zde uvedeny pouze jako plán, nikoli jako již realizované vlastnosti:
 \begin{itemize}
@@ -885,7 +926,7 @@ mechanické součásti.]
 
 \section{Zapojení a oživení}
 Elektronika se skládá z hlavní desky Arduino Leonardo, vysílací a přijímací desky ESP32,
-enkodéru, tří potenciometrů, tří tlačítek a výkonové větve motoru. Pedálový vysílač komunikuje
+enkodéru, tří potenciometrů a výkonové větve motoru. Pedálový vysílač komunikuje
 s přijímačem přes ESP-NOW, přijímač komunikuje s Leonardem po sériové lince a Leonardo se
 počítačem přes USB. Motorová část používá H-můstek BTS7960B a externí napájení 12~V.
 
@@ -903,7 +944,7 @@ ověření; výsledek se doplní až po skutečném provedení testů.
 
 \section{Kontrola rozpoznání a os ve Windows 11}
 V okně Game Controllers lze ověřit, zda se zařízení po připojení USB zobrazí jako ovladač a
-zda se hodnoty jeho os a tlačítek mění při pohybu volantu a pedálů. Při zkoušce se zaznamená
+zda se hodnoty jeho os mění při pohybu volantu a pedálů. Při zkoušce se zaznamená
 názvem zobrazené zařízení, reakce jednotlivých vstupů a případné odchylky. [NÁVRH / K OVĚŘENÍ:
 doplnit přesný název ovladače, kroky otevření okna a skutečný výsledek každé osy.]
 
@@ -930,7 +971,6 @@ pozorovaný výsledek; doba testu, opakování a případné naměřené hodnoty
 		Rozpoznání USB HID & Zobrazení zařízení v Game Controllers & [DOPLNIT] \\
 		Osa volantu & Směr a rozsah změny při otáčení & [DOPLNIT] \\
 		Plyn, brzda, spojka & Samostatná a správně orientovaná reakce os & [DOPLNIT] \\
-		Tlačítka & Reakce tří tlačítek v diagnostice & [DOPLNIT] \\
 		ESP-NOW & Průběžný příjem aktuálních hodnot pedálů & [DOPLNIT] \\
 		Motor & Návratový účinek, směr a chování u středu & [DOPLNIT] \\
 		ETS2 & Rozpoznání a použití ovladačů ve hře & [DOPLNIT] \\
@@ -939,7 +979,7 @@ pozorovaný výsledek; doba testu, opakování a případné naměřené hodnoty
 \end{table}
 
 \section{Vyhodnocení a známá omezení}
-Z dostupného programu lze doložit mapování os, čtení tří tlačítek, přenos tří hodnot pedálů a
+Z dostupného programu lze doložit mapování os, přenos tří hodnot pedálů a
 řízení motoru podle polohy osy. Zatím nejsou zaznamenány měřené hodnoty přesnosti, opakovatelnosti,
 odezvy, síly motoru ani úspěšnosti jednotlivých testů v ETS2. Tyto výsledky nelze nahradit
 odhadovanými čísly. [NÁVRH / K OVĚŘENÍ: doplnit tabulku skutečných výsledků včetně podmínek
@@ -1018,20 +1058,6 @@ uvést datum přístupu.]
 		\textit{TeX - LaTeX Stack Exchange} [online]. Stack Exchange, 2020
 		[cit. 2020-09-01]. Dostupné z: \url{https://tex.stackexchange.com}
 
-		\bibitem{sspuLogo}
-		\textit{Střední škola průmyslová a umělecká Opava} [online].
-		[cit. 2023-11-11]. Dostupné z: \url{https://www.sspu-opava.cz}
-
-		\bibitem{citacePRO}
-		\textit{Citace PRO} [online]. Citace.com, 2020 [cit. 2020-08-31].
-		Dostupné z: \url{https://www.citacepro.com}
-
-		\bibitem{Born2019}
-		BORN, Max a Emil WOLF. \textit{Principles of optics: electromagnetic theory
-		of propagation, interference and diffraction of light}. 7th (expanded)
-		edition. Reprinted with corrections 2002. 15th printing 2019. Cambridge:
-		Cambridge University Press, 2019. ISBN 978-0-521-64222-4.
-
 		\bibitem{sidewinderFFB}
 		\textit{Microsoft SideWinder Force Feedback Wheel} [online]. COMBATSIM.com,
 		1999 [cit. 2026-11-24]. Dostupné z:
@@ -1091,13 +1117,10 @@ uvést datum přístupu.]
 
 	\begin{table}[htbp]
 		\centering
-		\caption{Přiřazení vstupů a výstupů podle zdrojového kódu}
-		\label{tab:piny-programu}
 		\begin{tabular}{lll}
 			\toprule
 			Zařízení & Funkce & Označení v programu \\
 			\midrule
-			Arduino Leonardo & Tlačítka & D9, D8, D7 \\
 			Arduino Leonardo & Kanály enkodéru & D2 (A), D3 (B) \\
 			Arduino Leonardo & Řízení motoru & D6 (RPWM), D5 (LPWM) \\
 			ESP32 pedálů & Plyn, brzda, spojka & GPIO32, GPIO33, GPIO34 \\
@@ -1105,6 +1128,8 @@ uvést datum přístupu.]
 			Sériová linka & Přenos do Leonardu & 9600 Bd \\
 			\bottomrule
 		\end{tabular}
+		\caption{Přiřazení vstupů a výstupů podle zdrojového kódu}
+		\label{tab:piny-programu}
 	\end{table}
 
 	\noindent [NÁVRH / K OVĚŘENÍ: doplnit schéma se společnou zemí, napájením, označením
@@ -1117,8 +1142,6 @@ uvést datum přístupu.]
 
 	\begin{table}[htbp]
 		\centering
-		\caption{Prázdný záznam závěrečného testu}
-		\label{tab:protokol-testu}
 		\begin{tabular}{p{0.20\textwidth}p{0.23\textwidth}p{0.23\textwidth}p{0.22\textwidth}}
 			\toprule
 			Vstup / funkce & Očekávaná reakce & Pozorovaná reakce & Vyhověl / poznámka \\
@@ -1127,10 +1150,11 @@ uvést datum přístupu.]
 			Plyn & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
 			Brzda & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
 			Spojka & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
-			Tlačítka & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
 			Návratový účinek & [DOPLNIT] & [DOPLNIT] & [DOPLNIT] \\
 			\bottomrule
 		\end{tabular}
+		\caption{Prázdný záznam závěrečného testu}
+		\label{tab:protokol-testu}
 	\end{table}
 	
 	
