@@ -4,7 +4,7 @@ A graduation project focused on designing and building a custom gaming steering 
 
 ![Steering wheel and pedal assembly](images/cover/IMG_20261215_234235921.jpg)
 
-> **Project status:** prototype in development. Some electrical specifications, calibration values, and test results still need to be verified on the assembled device.
+> **Project status:** the prototype is complete and the firmware is final. Some component specifications and measured results may still need to be added to the documentation.
 
 ## Overview
 
@@ -100,10 +100,17 @@ Use the same command for the other projects, changing the path as needed. If Pla
 - `stl/media` — build photos and videos
 - `images` — assembly photos, reference images, and the wiring diagram
 
-The project also includes a [wiring diagram](images/curcuit.svg). Compare it with the actual assembly before use; the repository contains multiple firmware variants, and the diagram may not reflect every final change.
+### Wiring diagram
+
+<div style="position: relative; width: 100%; padding-top: calc(max(56.25%, 400px));">
+  <iframe src="https://app.cirkitdesigner.com/project/f1c80817-fc01-414b-a5b8-d68fa57e7eee?view=interactive_preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+</div>
+<p style="margin-top: 5px;">Edit this project interactively in <a href="https://app.cirkitdesigner.com/project/f1c80817-fc01-414b-a5b8-d68fa57e7eee" target="_blank">Cirkit Designer</a>.</p>
+
+The repository also contains alternative firmware variants. Compare the diagram with the completed assembly before making wiring changes.
 
 ## Documentation
 
 Detailed descriptions of the mechanical design, electronics, data flow, and testing are available in the [technical documentation PDF](documentation/documentation.pdf) and its [LaTeX source](documentation/documentation.tex).
 
-Some information in the documentation and firmware remains unverified. In particular, component specifications, mechanical dimensions, pedal calibration, and test results in Windows 11 and Euro Truck Simulator 2 still need to be completed.
+Some information has not yet been fully recorded in the documentation, particularly component specifications, mechanical dimensions, pedal calibration, and test results in Windows 11 and Euro Truck Simulator 2.
